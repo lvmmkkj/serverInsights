@@ -97,7 +97,7 @@ const pct = (part: number, total: number) => total > 0 ? `${(part / total * 100)
 function age(ms: number) {
     const days = Math.floor((Date.now() - ms) / 86_400_000);
     const years = Math.floor(days / 365);
-    const months = Math.floor((days % 365) / 30);
+    const months = Math.min(11, Math.floor((days % 365) / 30.44));
     const parts: string[] = [];
     if (years) parts.push(`${years}y`);
     if (months) parts.push(`${months}mo`);
